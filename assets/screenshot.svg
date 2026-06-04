@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" font-family="system-ui,Segoe UI,Helvetica,sans-serif">
+  <rect width="800" height="420" fill="#faf9f7"/>
+  <text x="28" y="40" font-size="19" font-weight="800" fill="#2a2a2a">digital-garden</text>
+  <text x="210" y="40" font-size="13" fill="#777">markdown folder → wiki with backlinks + graph</text>
+  <!-- rendered note -->
+  <rect x="28" y="58" width="430" height="330" rx="10" fill="#ffffff" stroke="#ece9e3"/>
+  <text x="50" y="92" font-size="22" font-weight="800" fill="#1a1a1a">Zettelkasten</text>
+  <text x="50" y="122" font-size="13.5" fill="#333">A note-taking method built on atomic notes and</text>
+  <text x="50" y="142" font-size="13.5" fill="#333">links. See also <tspan fill="#6d28d9">Backlinks</tspan>.</text>
+  <line x1="50" y1="240" x2="436" y2="240" stroke="#eee"/>
+  <text x="50" y="266" font-size="13" font-weight="700" fill="#555">Linked from (2)</text>
+  <text x="50" y="290" font-size="13" fill="#6d28d9">Home</text>
+  <text x="50" y="312" font-size="13" fill="#6d28d9">Digital Garden</text>
+  <!-- graph -->
+  <rect x="474" y="58" width="298" height="330" rx="10" fill="#1a1726"/>
+  <text x="492" y="84" font-size="12" fill="#a99fd6">graph.json</text>
+  <!-- edges -->
+  <line x1="623" y1="150" x2="540" y2="240" stroke="#5b4b8a" stroke-width="2"/>
+  <line x1="623" y1="150" x2="700" y2="240" stroke="#5b4b8a" stroke-width="2"/>
+  <line x1="540" y1="240" x2="700" y2="240" stroke="#5b4b8a" stroke-width="2"/>
+  <line x1="700" y1="240" x2="623" y2="330" stroke="#5b4b8a" stroke-width="2"/>
+  <line x1="540" y1="240" x2="623" y2="330" stroke="#5b4b8a" stroke-width="2"/>
+  <!-- nodes -->
+  <circle cx="623" cy="150" r="22" fill="#8b5cf6"/><text x="623" y="154" font-size="10" fill="#fff" text-anchor="middle">Home</text>
+  <circle cx="540" cy="240" r="18" fill="#a78bfa"/><text x="540" y="244" font-size="9" fill="#1a1726" text-anchor="middle">Zettel</text>
+  <circle cx="700" cy="240" r="20" fill="#a78bfa"/><text x="700" y="244" font-size="9" fill="#1a1726" text-anchor="middle">Backlinks</text>
+  <circle cx="623" cy="330" r="20" fill="#c4b5fd"/><text x="623" y="334" font-size="9" fill="#1a1726" text-anchor="middle">Garden</text>
+  <text x="492" y="372" font-size="10.5" fill="#6b6385">node size = degree · edges = [[wikilinks]]</text>
+  <text x="28" y="408" font-size="12" fill="#3a7a3a" font-family="SFMono-Regular,monospace">✓ 10 tests · [[wikilinks]] + aliases · backlinks · orphan &amp; broken-link detection</text>
+</svg>
