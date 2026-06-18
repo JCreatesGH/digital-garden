@@ -4,13 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "garden-md"
-version = "0.1.0"
+version = "0.2.0"
 description = "Turn a folder of interlinked Markdown notes into a static wiki with backlinks and a graph."
 readme = "README.md"
 authors = [{ name = "Joshua John", email = "josh202@gmail.com" }]
 requires-python = ">=3.8"
 license = { text = "MIT" }
 keywords = ["digital-garden", "zettelkasten", "wiki", "backlinks", "markdown", "notes"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+garden = "garden.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

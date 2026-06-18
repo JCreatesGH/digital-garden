@@ -29,3 +29,14 @@ def test_orphans():
 def test_broken_links_detected():
     g = build_from_files({"a.md": "# A\npoints to [[Ghost Note]]"})
     assert g.broken_links() == [("a", "ghost-note")]
+
+
+def test_wikilinks_resolve_by_title_not_just_filename():
+    # index.md is titled "Home"; [[Home]] should resolve to it (slug "index")
+    g = build_from_files({
+        "index.md": "# Home\nwelcome",
+        "note.md": "# Note\nback to [[Home]]",
+    })
+    assert g.notes["note"].links == ["index"]
+    assert g.notes["index"].backlinks == ["note"]
+    assert g.broken_links() == []

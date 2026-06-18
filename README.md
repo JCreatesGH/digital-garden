@@ -14,7 +14,17 @@ Turn a folder of interlinked Markdown notes into a static **wiki** — with auto
 pip install garden-md
 ```
 
-## Use it
+## Build a site (CLI)
+
+```bash
+garden notes/ -o site/          # writes site/<slug>.html + site/graph.json
+garden notes/ -o site/ --check  # also exit 1 if any [[links]] are broken (CI gate)
+# garden: wrote 12 pages + graph.json to site/
+#   orphans (1): scratch
+#   broken links (1): ideas→todo-app
+```
+
+## Use it as a library
 
 ```python
 from garden import build_garden, render_page, render_graph_json
@@ -30,10 +40,11 @@ print("broken:", g.broken_links())         # [[links]] to notes that don't exist
 
 ## What you get
 
+- **Real Markdown rendering** — headings, lists, blockquotes, code, and emphasis are rendered to HTML (and the input is escaped, so a note can't inject script into your site).
+- **`[[Wiki Links]]` resolved by title *or* filename** — `[[Home]]` finds the `# Home` note even if it's saved as `index.md`; `[[Target|Alias]]` works too. Links to missing notes are styled as **broken**.
 - **Backlinks** — every page lists which notes link *to* it, computed across the whole vault.
-- **`[[Wiki Links]]`** with `[[Target|Alias]]` support, rendered to real anchors.
 - **Graph JSON** — nodes (sized by degree) and edges, ready for D3/vis.js/Cytoscape.
-- **Health checks** — find orphan notes and dangling links before you publish.
+- **Health checks** — find orphan notes and dangling links before you publish (`--check` fails CI).
 
 ## Why the design is testable
 
@@ -42,7 +53,7 @@ The link engine works on a `{filename: markdown}` dict (`build_from_files`), so 
 ## Development
 
 ```bash
-python -m pytest -q   # 10 tests
+pip install -e .[dev] && python -m pytest -q   # 20 tests
 ```
 
 ## License

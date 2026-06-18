@@ -2,11 +2,14 @@
 from __future__ import annotations
 import json
 from .build import Garden, Note
-from .links import render_links_to_html
+from .markdown import render_markdown, _esc
 
 _PAGE = """<!doctype html><meta charset="utf-8"><title>{title}</title>
 <style>body{{font-family:system-ui;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1a1a1a}}
 a.wikilink{{color:#6d28d9;text-decoration:none;border-bottom:1px solid #ddd}}
+a.wikilink.broken{{color:#b91c1c;border-bottom:1px dashed #b91c1c}}
+pre{{background:#f6f6f8;padding:14px;border-radius:8px;overflow:auto}}
+blockquote{{border-left:3px solid #ddd;margin:0;padding-left:14px;color:#555}}
 .backlinks{{margin-top:40px;padding-top:16px;border-top:1px solid #eee;color:#555}}
 .backlinks a{{display:block;color:#6d28d9}}</style>
 <article>{body}</article>
@@ -14,11 +17,11 @@ a.wikilink{{color:#6d28d9;text-decoration:none;border-bottom:1px solid #ddd}}
 
 
 def render_page(note: Note, garden: Garden) -> str:
-    body_html = render_links_to_html(note.body).replace("\n\n", "</p><p>")
+    body_html = render_markdown(note.body, resolve=garden.resolve)
     back = "".join(
-        f'<a href="{s}.html">{garden.notes[s].title}</a>' for s in note.backlinks
+        f'<a href="{s}.html">{_esc(garden.notes[s].title)}</a>' for s in note.backlinks
     ) or "<em>Nothing yet.</em>"
-    return _PAGE.format(title=note.title, body=f"<p>{body_html}</p>",
+    return _PAGE.format(title=_esc(note.title), body=body_html,
                         n=len(note.backlinks), back=back)
 
 
